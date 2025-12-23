@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EPOCHS: Course of Cultures – Score Calculator</title>
+
+<style>
+  body {
+    font-family: "Georgia", serif;
+    background: linear-gradient(#2e2a24, #1f1c18);
+    color: #2b1d0e;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #f2d28b;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #d6b36a;
+    font-weight: normal;
+    margin-top: 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #f7f1e3;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  }
+
+  th, td {
+    border: 1px solid #bfa76a;
+    padding: 6px;
+    text-align: center;
+  }
+
+  th {
+    background: #d8c58a;
+  }
+
+  input {
+    width: 60px;
+    padding: 2px;
+    font-family: inherit;
+  }
+
+  .total {
+    font-weight: bold;
+    font-size: 1.1em;
+  }
+
+  .winner {
+    background: linear-gradient(#fff2b2, #e6c76a) !important;
+    box-shadow: inset 0 0 10px gold;
+  }
+
+  .rank {
+    font-weight: bold;
+  }
+
+  .controls {
+    text-align: center;
+    margin-top: 15px;
+  }
+
+  button {
+    padding: 8px 16px;
+    font-size: 1em;
+    background: #8b6b2e;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #a17d3a;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>EPOCHS</h1>
+<h2>Course of Cultures – Final Scoring</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Player</th>
+  <th>Culture</th>
+  <th>Honor</th>
+  <th>Territories</th>
+  <th>Cities</th>
+  <th>Gold</th>
+  <th>Card VP</th>
+  <th>Land VP</th>
+  <th>Art</th>
+  <th>Total VP</th>
+  <th>Rank</th>
+</tr>
+</thead>
+<tbody>
+<tr data-player="Red">
+  <td style="color:red;">Red</td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" max="7" value="0"></td>
+  <td class="total">0</td>
+  <td class="rank">–</td>
+</tr>
+
+<tr data-player="Green">
+  <td style="color:green;">Green</td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" max="7" value="0"></td>
+  <td class="total">0</td>
+  <td class="rank">–</td>
+</tr>
+
+<tr data-player="Blue">
+  <td style="color:blue;">Blue</td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" max="7" value="0"></td>
+  <td class="total">0</td>
+  <td class="rank">–</td>
+</tr>
+
+<tr data-player="Yellow">
+  <td style="color:goldenrod;">Yellow</td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" value="0"></td>
+  <td><input type="number" min="0" max="7" value="0"></td>
+  <td class="total">0</td>
+  <td class="rank">–</td>
+</tr>
+</tbody>
+</table>
+
+<div class="controls">
+  <button onclick="resetScores()">Reset Scores</button>
+</div>
+
+<script>
+const artVP = [0,1,3,5,8,12,17,22];
+
+function calculateScores() {
+  const rows = [...document.querySelectorAll("tbody tr")];
+
+  rows.forEach(row => {
+    row.classList.remove("winner");
+    const inputs = row.querySelectorAll("input");
+    const values = [...inputs].map(i => Number(i.value) || 0);
+
+    const [
+      culture, honor, territories, cities,
+      gold, cardVP, landVP, art
+    ] = values;
+
+    const total =
+      culture +
+      honor +
+      territories +
+      cities * 4 +
+      Math.floor(gold / 2) +
+      cardVP +
+      landVP +
+      artVP[Math.min(art,7)];
+
+    row.querySelector(".total").textContent = total;
+    row.dataset.total = total;
+    row.dataset.culture = culture;
+  });
+
+  // Ranking with culture tie-breaker
+  rows.sort((a,b) =>
+    b.dataset.total - a.dataset.total ||
+    b.dataset.culture - a.dataset.culture
+  );
+
+  rows.forEach((row, i) => {
+    row.querySelector(".rank").textContent = i + 1;
+    if (i === 0) row.classList.add("winner");
+  });
+}
+
+function resetScores() {
+  document.querySelectorAll("input").forEach(i => i.value = 0);
+  calculateScores();
+}
+
+document.querySelectorAll("input").forEach(i =>
+  i.addEventListener("input", calculateScores)
+);
+
+calculateScores();
+</script>
+
+</body>
+</html>
